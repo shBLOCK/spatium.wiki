@@ -3,12 +3,28 @@
 
 ## Instantiation
 * `Vec3()` returns Vec3(0.0, 0.0, 0.0)
-* `Vec3(x: float, y: float, z: float)` returns Vec3(x, y, z)
+* `Vec3(x: float | int, y: float | int, z: float | int)` returns Vec3(x, y, z)
 * `Vec3(vec: Vec3)` returns a copy of that vector
 * `Vec3(vec: Vec3i)` converts Vec3i to Vec3
-* Any combination of vectors and numbers that has 3 dimensions in total is also supported.
-    * `Vec3(a: Vec2, b: float)`
-    * `Vec3(a: float, b: Vec2)`
+* Any combination of vectors and numbers that has 3 dimensions in total is also supported, however this doesn't include vector classes of a different data type.
+    * `Vec3(a: Vec2, b: float | int)`
+    * `Vec3(a: float | int, b: Vec2)`
+
+## Properties
+* `x` `y` `z`
+* `length` the length of the vector
+* `length_sqr` the squared length of the vector
+* `normalized` the normalized vector
+* "Swizzling" is supported, so any combinations of `x` `y` `z` `o` `l` are properties of the vector.
+    * These properties return a vector of the length of the property's name.
+    * `x` `y` `z` represents the components of this vector.
+    * `o` represents zero and `l` represents one.
+    * Combinations consisting of only constants (`o` and `l`) are not included.
+    * Examples (Assume that `vec = Vec3(2, 3, 4)`):
+        * `vec.xyz` gives `Vec3(4.0, 3.0, 2.0)`
+        * `vec.zx` gives `Vec2(4.0, 2.0)`
+        * `vec.xxxx` gives `Vec4(2.0, 2.0, 2.0, 2.0)`
+        * `vec.xoly` gives `Vec4(2.0, 0.0, 1.0, 4.0)`
 
 ## Operations
 **We use `a` and `b` to represent vectors in this part.**
