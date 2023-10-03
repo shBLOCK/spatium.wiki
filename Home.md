@@ -1,1 +1,11 @@
-Welcome to the GdMath wiki!
+# Vector
+**Since the 6 vector classes are mostly similar, Vec3 is used in this part of the documentation, and methods specific to a class are particularized.**
+## Instantiation
+* `Vec3()` returns Vec3(0.0, 0.0, 0.0)
+* `Vec3(x: float, y: float, z: float)` returns Vec3(x, y, z)
+* `Vec3(vec: Vec3)` returns a copy of that vector
+* `Vec3(vec: Vec3i)` converts Vec3i to Vec3
+* Any combination of vectors and numbers that has 3 dimensions in total is also supported.
+    * `Vec3(a: Vec2, b: float)`
+    * `Vec3(a: float, b: Vec2)`
+
