@@ -1,5 +1,6 @@
 # Vector
 **Since the 6 vector classes are mostly similar, Vec3 is used in this part of the documentation, and methods specific to a class are particularized.**
+
 ## Instantiation
 * `Vec3()` returns Vec3(0.0, 0.0, 0.0)
 * `Vec3(x: float, y: float, z: float)` returns Vec3(x, y, z)
@@ -8,4 +9,16 @@
 * Any combination of vectors and numbers that has 3 dimensions in total is also supported.
     * `Vec3(a: Vec2, b: float)`
     * `Vec3(a: float, b: Vec2)`
+
+## Operations
+**We use `a` and `b` to represent vectors in this part.**
+* `a + b`
+* `a - b`
+* `a * b` multiplied each component of `a` and `b` together
+* `a / b` divide each component of `a` by `b`
+* `+a` returns a copy of `a`
+* `-a` returns the inverse vector of `a`
+* `a == b` `a != b` check for exact equality
+* `a.is_close(b, rel_tol=1e-5, abs_tol=1e-14)` check for equality with tolerance (similar to `math.isclose()`)
+* `bool(a)` returns `True` if `a` is NOT a zero vector, `False` otherwise
 
