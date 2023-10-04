@@ -45,3 +45,21 @@
 * `a.distance_to(b)`
 * `a.distance_sqr_to(b)` returns the squared distance between `a` and `b`
 * `a | b` same as `a.distance_to(b)`
+* `a[i]` `a[i] = value` get and set the `i`th component of `a`
+* `iter(a)` returns an internal iterator object
+```python
+for component in Vec3(1, 2, 3):
+    print(component)
+```
+Prints: 1 2 and 3 (in different lines)
+
+
+# Transforms
+**This part covers the common parts of all transform classes, see `Transform2D` and `Transform3D` for things specific to them.**
+**TODO**
+
+# Transform2D
+**TODO**
+
+# Transform3D
+**TODO**
