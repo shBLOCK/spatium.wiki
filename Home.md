@@ -77,6 +77,7 @@ Representing a linear transformation (a 2*3 matrix) in 2D.
 ## Operations
 **In this section, `a` and `b` represent two `Transform2D`s and `v` to represent a `Vec2`.**
 * `a @ b` `a(b)` matrix multiplication (`b` transformed by `a`)
+* `a @= b` inplace transforms `a` with `b`, which is **NOT equivalent** to `a = a @ b`**!** This is to make in place transforming a transform with another more convenient.
 * `a * v` `a(v)` return `v` transformed by `a`
 * `v * a` returns `v` transformed by the **INVERSE** of `a`
 * `~a` the inverse of `a`
@@ -109,6 +110,7 @@ Representing a linear transformation (a 3*4 matrix) in 3D.
 ## Operations
 **In this section, `a` and `b` represent two `Transform3D`s and `v` to represent a `Vec3`.**
 * `a @ b` `a(b)` matrix multiplication (`b` transformed by `a`)
+* `a @= b` inplace transforms `a` with `b`, which is **NOT equivalent** to `a = a @ b`**!** This is to make in place transforming a transform with another more convenient.
 * `a * v` `a(v)` return `v` transformed by `a`
 * `v * a` returns `v` transformed by the **INVERSE** of `a`
 * `~a` the inverse of `a`
