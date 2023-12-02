@@ -22,9 +22,9 @@ All vector classes: `Vec2` `Vec3` `Vec4` and integer vectors `Vec2i` `Vec3i` `Ve
     * These properties return a vector of the length of the property's name.
     * `x` `y` `z` represents the components of this vector.
     * `o` represents zero and `l` represents one.
-    * Combinations consisting of only constants (`o` and `l`) are not included.
+    * Combinations consisting of only constants (`o` and `l`) are not included (eg. `vec.lol`).
     * Examples (Assume that `vec = Vec3(2, 3, 4)`):
-        * `vec.xyz` gives `Vec3(4.0, 3.0, 2.0)`
+        * `vec.zyx` gives `Vec3(4.0, 3.0, 2.0)`
         * `vec.zx` gives `Vec2(4.0, 2.0)`
         * `vec.xxxx` gives `Vec4(2.0, 2.0, 2.0, 2.0)`
         * `vec.xoly` gives `Vec4(2.0, 0.0, 1.0, 4.0)`
@@ -48,12 +48,33 @@ All vector classes: `Vec2` `Vec3` `Vec4` and integer vectors `Vec2i` `Vec3i` `Ve
 * `a.distance_sqr_to(b)` returns the squared distance between `a` and `b`
 * `a | b` same as `a.distance_to(b)`
 * `a[i]` `a[i] = value` get and set the `i`th component of `a`
-* `iter(a)` returns an internal iterator object
+* Vectors are **iterable**: `iter(a)` returns an internal iterator object
 ```python
-for component in Vec3(1, 2, 3):
-    print(component)
+vec = Vec3(1, 2, 3)
+
+for i, value in enumerate(vec):
+    print(f"Component {i}: {value}")
+
+x, y, z = vec
+print("Unpacking:", x, y, z)
+
+print("Unpacking to params:", *vec)
+
+print("Unpacking to list:", [*vec])
+
+vec = Vec3(1, 2, 2)
+print("Unpacking to set:", {*vec})
 ```
-Prints: 1 2 and 3 (in different lines)
+Output:
+```
+Component 0: 1.0
+Component 1: 2.0
+Component 2: 3.0
+Unpacking: 1.0 2.0 3.0
+Unpacking params: 1.0 2.0 3.0
+Unpacking to list: [1.0, 2.0, 3.0]
+Unpacking to set: {1.0, 2.0}
+```
 
 
 # Transform2D
